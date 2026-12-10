@@ -1,5 +1,5 @@
-// Contact form: sends the home page form, and opens the same form as a pop-up
-// from contact buttons on every page, so visitors never leave where they are.
+// Contact form: sends the home page form. On every other page, contact buttons
+// open the same form as a pop-up; on the home page they scroll to the form.
 (function () {
   const KEY = document.currentScript.dataset.key;
 
@@ -116,7 +116,7 @@
     dlg.addEventListener('close', () => { formBox.hidden = false; done.hidden = true; });
   }
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href="/#contact"], a.btn-primary[href="#contact"]');
+    const a = e.target.closest('a[href="/#contact"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return;
     e.preventDefault();
     if (!dlg) build();
