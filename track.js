@@ -16,6 +16,8 @@
   var KEY = document.currentScript.dataset.key;
   var device = /mobile|android|iphone|ipad/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
 
+  var home = !!document.getElementById('contactForm'); // the heatmap covers the home page only
+
   function send(type, extra) {
     var row = { session_id: sid, visitor_id: vid, device: device, type: type };
     for (var k in extra) row[k] = extra[k];
@@ -53,7 +55,8 @@
   }
   document.addEventListener('click', function (e) {
     if (!(e.target instanceof Element)) return;
-    var out = { target: nameOf(e.target) }, z = zoneOf(e.target);
+    var out = { target: nameOf(e.target) }, z = home && zoneOf(e.target);
+    if (!home && !/^(phone|whatsapp|email)$/.test(out.target)) return;
     if (z && e.detail > 0) { // detail 0 = keyboard, no position
       var r = z.el.getBoundingClientRect();
       out.zone = z.name;
@@ -74,6 +77,7 @@
   ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchmove'].forEach(function (ev) {
     addEventListener(ev, function () { last = Date.now(); }, { passive: true });
   });
+  if (!home) return;
   var zones = document.querySelectorAll('section[id], footer');
   setInterval(function () {
     if (document.hidden || Date.now() - last > 30000) return;
