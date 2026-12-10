@@ -931,8 +931,6 @@ nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid var(--gold);
 .article-cta { margin-top: 32px; padding: 32px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; }
 .article-cta h2 { font-size: 22px; color: var(--dark); margin-bottom: 6px; }
 .article-cta p { color: var(--text-light); margin-bottom: 20px; }
-.article-cta p.call { margin: 16px 0 0; }
-.article-cta p.call a { color: var(--dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .back-link { display: inline-block; margin-top: 32px; font-weight: 700; color: var(--gold-dark); }
 @media (max-width: 640px) {
   .page-head { padding: 44px 20px 36px; }
@@ -941,5 +939,4 @@ nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid var(--gold);
   .prose h2 { font-size: 23px; }
   .article-card, .article-cta { padding: 24px 20px; }
   .article-cta .btn-primary { display: flex; justify-content: center; padding-inline: 16px; }
-  .article-cta p.call { text-align: center; }
 }
