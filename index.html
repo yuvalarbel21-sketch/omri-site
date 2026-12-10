@@ -1151,6 +1151,7 @@ body.a11y-links a { text-decoration: underline !important; outline: 2px solid cu
   }).catch(() => {});
 })();
 </script>
+<script src="track.js" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrb3N1dWVwZHBkbmJ1YXZtaWRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAyMjExODQsImV4cCI6MjA5NTc5NzE4NH0.lLc2UFKT5aCHW9myPb8FUymYwhdSACgfyg7uZLWaXjo"></script>
 <script>
 const _supabase = supabase.createClient(
   'https://ukosuuepdpdnbuavmidd.supabase.co',
@@ -1180,6 +1181,8 @@ document.getElementById('contactForm').addEventListener('submit', async function
     console.error(error);
     return;
   }
+
+  if (window.siteTrack) window.siteTrack('form_sent');
 
   // Send email to Omri
   await fetch('https://api.web3forms.com/submit', {
