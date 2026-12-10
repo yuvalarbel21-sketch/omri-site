@@ -1,5 +1,5 @@
-// Contact form: sends the home page form, and on every other page opens the
-// same form as a pop-up wherever a link points to "/#contact".
+// Contact form: sends the home page form, and opens the same form as a pop-up
+// from contact buttons on every page, so visitors never leave where they are.
 (function () {
   const KEY = document.currentScript.dataset.key;
 
@@ -54,10 +54,16 @@
   }
 
   const home = document.getElementById('contactForm');
-  if (home) return wire(home, () => { window.location.href = 'thank-you.html'; });
+  if (home) wire(home, () => {
+    if (!window.HTMLDialogElement) { window.location.href = 'thank-you.html'; return; }
+    home.reset();
+    if (!dlg) build();
+    dlg.showModal();
+    showDone();
+  });
 
   // ── Pop-up ──
-  let dlg;
+  let dlg, showDone;
   function build() {
     dlg = document.createElement('dialog');
     dlg.className = 'contact-dialog';
@@ -93,7 +99,7 @@
           <div class="cp-check" aria-hidden="true">✓</div>
           <h2>תודה על פנייתך!</h2>
           <p>קיבלנו את הפנייה שלך ונחזור אליך בהקדם האפשרי.</p>
-          <button type="button" class="btn-primary cp-back">חזרה לקריאה</button>
+          <button type="button" class="btn-primary cp-back">${home ? 'חזרה לאתר' : 'חזרה לקריאה'}</button>
         </div>
       </div>`;
     document.body.append(dlg);
@@ -102,17 +108,15 @@
     form.addEventListener('input', () => {
       if (!started) { started = true; if (window.siteTrack) window.siteTrack('form_start'); }
     });
-    wire(form, () => {
-      form.reset();
-      formBox.hidden = true; done.hidden = false; done.focus();
-    }, document.title);
+    showDone = () => { formBox.hidden = true; done.hidden = false; done.focus(); };
+    wire(form, () => { form.reset(); showDone(); }, document.title);
     dlg.querySelector('.contact-dialog-close').onclick = dlg.querySelector('.cp-back').onclick = () => dlg.close();
     // Clicking outside closes it; what was typed is kept for next time
     dlg.addEventListener('mousedown', e => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => { formBox.hidden = false; done.hidden = true; });
   }
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href="/#contact"]');
+    const a = e.target.closest('a[href="/#contact"], a.btn-primary[href="#contact"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return;
     e.preventDefault();
     if (!dlg) build();
