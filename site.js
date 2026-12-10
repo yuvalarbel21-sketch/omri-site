@@ -116,7 +116,7 @@ if (spyLinks.length) {
     btn.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
   };
   btn.addEventListener('click', () => set(!menu.classList.contains('open')));
-  document.addEventListener('click', e => { if (e.target.closest('#navLinks a') || !e.target.closest('nav')) set(false); });
+  document.addEventListener('click', e => { if (e.target.closest('#navLinks a, .nav-brand') || !e.target.closest('nav')) set(false); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); }
   });

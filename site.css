@@ -836,18 +836,25 @@ body.a11y-links a { text-decoration: underline !important; outline: 2px solid cu
 @media (max-width: 640px) {
   section { padding: 64px 20px; }
   .nav-inner { padding: 0 16px; gap: 12px; }
-  /* Hero mobile: text first, portrait smaller below */
-  .hero-content { padding: 32px 20px 40px; gap: 24px; }
-  .hero-cols { grid-template-columns: 1fr; direction: rtl; gap: 24px; }
-  .hero-text { order: 1; }
-  .hero-portrait-wrap { display: none; }
-  .hero-portrait { aspect-ratio: 3/4; }
+  /* Hero mobile: logo + portrait side by side on top, text below */
+  .hero { min-height: calc(100svh - 70px); }
+  .hero-content { padding: 20px 20px 84px; } /* bottom space keeps the floating icons off the buttons */
+  .hero-cols { grid-template-columns: 1fr clamp(130px, 42vw, 190px); grid-template-rows: 1fr auto auto; direction: rtl; gap: 0 16px; }
+  .hero-text { display: contents; }
+  .hero-text > * { grid-column: 1 / -1; }
+  .hero-portrait-wrap { grid-column: 2; grid-row: 1 / 3; width: auto; margin: 5px; }
+  .hero-portrait { border-radius: 14px; background: url('lawyer-portrait-mobile.jpg') 43% 0/cover no-repeat; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
   .hero-portrait-wrap::before { inset: -5px; border-radius: 18px; }
-  .hero-logo-wrap { margin-bottom: 16px; }
+  .hero-text > .hero-logo-wrap { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: 14px !important; }
+  .hero-text > .hero-eyebrow { grid-column: 1; grid-row: 2; align-self: end; margin-bottom: 8px; letter-spacing: 0.08em; white-space: nowrap; }
+  .hero-eyebrow::before { width: 16px; }
+  .hero-title { margin: 24px 0 14px; }
   .hero-logo-wrap img { width: 75px; }
   .hero-title { font-size: 28px; }
   .hero-sub { font-size: 15px; }
-  .hero-ctas { margin-bottom: 24px; }
+  .hero-sub { margin-bottom: 24px; }
+  .hero-ctas { margin-bottom: 0; }
+  .hero-ctas > * { flex: 1 1 130px; justify-content: center; padding-inline: 12px; white-space: nowrap; }
   .hero-stats { gap: 20px; }
   .services-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
@@ -855,6 +862,10 @@ body.a11y-links a { text-decoration: underline !important; outline: 2px solid cu
   .contact-form { padding: 28px 20px; }
   .services-header { flex-direction: column; align-items: flex-start; }
   .footer-phone { display: none; }
+  input, textarea, select { font-size: 16px; } /* smaller text makes iPhones zoom in */
+  .fab-whatsapp { width: 52px; height: 52px; bottom: 16px; right: 16px; }
+  .fab-a11y { width: 48px; height: 48px; bottom: 16px; left: 16px; }
+  .a11y-panel { bottom: 76px; left: 16px; }
 }
 
 /* ══════════════════════════════ MENU ══════════════════════════════ */
@@ -939,4 +950,33 @@ nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid var(--gold);
   .prose h2 { font-size: 23px; }
   .article-card, .article-cta { padding: 24px 20px; }
   .article-cta .btn-primary { display: flex; justify-content: center; padding-inline: 16px; }
+}
+
+/* ══════════════════════════════ CONTACT POP-UP ══════════════════════════════ */
+.contact-dialog {
+  width: min(560px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  margin: auto; padding: 0; border: 0; border-radius: 20px; background: #fff; color: var(--text);
+  overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+}
+.contact-dialog::backdrop { background: rgba(15,21,34,0.65); }
+html:has(.contact-dialog[open]) { overflow: hidden; }
+.contact-dialog-inner { position: relative; padding: 32px; }
+.contact-dialog [hidden] { display: none; }
+.contact-dialog h2 { font-size: 24px; line-height: 1.3; color: var(--dark); margin-bottom: 20px; padding-inline-end: 48px; }
+.contact-dialog-close {
+  position: absolute; top: 20px; left: 20px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--bg-alt); color: var(--dark); font-size: 18px; cursor: pointer;
+}
+.contact-dialog-close:focus-visible { outline: 2px solid var(--gold); }
+.cp-done { text-align: center; padding: 32px 0 16px; outline: none; }
+.cp-done h2 { padding: 0; margin-bottom: 8px; }
+.cp-done p { margin-bottom: 24px; }
+.cp-check { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: rgba(201,168,76,0.15); color: var(--gold-dark); font-size: 30px; line-height: 64px; }
+@media (max-width: 640px) {
+  .contact-dialog { width: 100vw; margin: auto 0 0; border-radius: 20px 20px 0 0; max-height: 92vh; max-height: 92dvh; }
+  .contact-dialog-inner { padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .contact-dialog .form-row { gap: 0; }
+  .contact-dialog .form-group { margin-bottom: 14px; }
+  .contact-dialog h2 { font-size: 21px; }
+  .contact-dialog textarea { min-height: 88px; }
 }
