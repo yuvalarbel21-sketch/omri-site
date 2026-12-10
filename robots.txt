@@ -2,5 +2,4 @@ User-agent: *
 Disallow: /dashboard.html
 Disallow: /thank-you.html
 
-User-agent: *
-Allow: /
+Sitemap: https://www.omri-adv.co.il/sitemap.xml
