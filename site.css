@@ -985,19 +985,6 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 }
 #about .section-label, #contact .section-label { color: #8A6424; } /* darker gold, readable on the light background */
 
-/* ══════════════════════════════ LATEST ARTICLE BOX ══════════════════════════════ */
-#latest { position: relative; z-index: 3; margin-top: -56px; padding: 0 32px; background: linear-gradient(transparent 56px, var(--bg-alt) 56px); }
-.latest-box {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 960px; margin: 0 auto; padding: 20px 26px;
-  background: #fff; border: 2px solid var(--gold); border-radius: 16px; box-shadow: 0 12px 36px rgba(28,37,55,0.16); transition: box-shadow 0.15s, transform 0.15s;
-}
-.latest-box:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(28,37,55,0.22); }
-.latest-box:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
-.latest-box small { display: block; font-size: 15px; font-weight: 700; color: #8A6424; }
-.latest-box strong { display: block; margin-top: 2px; font-size: 20px; line-height: 1.35; color: var(--dark); text-wrap: balance; }
-.latest-box em { flex: none; padding: 11px 18px; border-radius: 8px; background: var(--gold); color: var(--dark); font-style: normal; font-size: 15px; font-weight: 700; text-align: center; }
-.hero { min-height: calc(100svh - 70px); } /* lets the box peek into the first screen */
-
 /* ══════════════════════════════ ABOUT: name on the side (computer) ══════════════════════════════ */
 @media (min-width: 961px) {
   .about-text-only { display: grid; grid-template-columns: 320px minmax(0, 680px); grid-template-rows: auto auto 1fr; justify-content: space-between; column-gap: 64px; }
@@ -1008,9 +995,6 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 640px) {
-  #latest { margin-top: -28px; padding: 0 20px; background: linear-gradient(transparent 28px, var(--bg-alt) 28px); }
-  .latest-box { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; }
-  .latest-box strong { font-size: 18px; }
   /* Services: icon beside the text, so the list is short */
   .services-header { margin-bottom: 28px; }
   .services-grid { gap: 12px; }
