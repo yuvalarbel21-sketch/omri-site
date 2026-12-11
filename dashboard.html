@@ -156,7 +156,7 @@ td a { color:#8fbcf5; } td bdi { white-space:nowrap; }
 const _sb = supabase.createClient('https://ukosuuepdpdnbuavmidd.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrb3N1dWVwZHBkbmJ1YXZtaWRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAyMjExODQsImV4cCI6MjA5NTc5NzE4NH0.lLc2UFKT5aCHW9myPb8FUymYwhdSACgfyg7uZLWaXjo');
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '—').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-const ZONES = { hero:'פתיח', about:'אודות', services:'תחומי התמחות', contact:'צור קשר', footer:'תחתית העמוד' };
+const ZONES = { hero:'פתיח', latest:'המאמר האחרון', about:'אודות', services:'תחומי התמחות', contact:'צור קשר', footer:'תחתית העמוד' };
 const TARGETS = { phone:'טלפון', whatsapp:'וואטסאפ', email:'אימייל', map:'מפה / ניווט', accessibility:'תפריט נגישות', 'form field':'שדות הטופס' };
 const S = { days:30, mode:'read', dev:'mobile' };
 let D = null, chart = null, reqId = 0;

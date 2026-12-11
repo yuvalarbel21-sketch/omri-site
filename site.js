@@ -99,7 +99,7 @@ if (spyLinks.length) {
   const spySections = document.querySelectorAll('section[id]');
   const spy = () => {
     let current = 'hero';
-    spySections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    spySections.forEach(s => { if (spyLinks.some(a => a.getAttribute('href') === '#' + s.id) && window.scrollY >= s.offsetTop - 100) current = s.id; });
     spyLinks.forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + current));
   };
   window.addEventListener('scroll', spy, { passive: true });
