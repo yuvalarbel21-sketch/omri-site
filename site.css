@@ -863,8 +863,11 @@ body.a11y-links a { text-decoration: underline !important; outline: 2px solid cu
   .services-header { flex-direction: column; align-items: flex-start; }
   .footer-phone { display: none; }
   input, textarea, select { font-size: 16px; } /* smaller text makes iPhones zoom in */
-  .fab-whatsapp { width: 52px; height: 52px; bottom: 16px; right: 16px; }
-  .fab-a11y { width: 48px; height: 48px; bottom: 16px; left: 16px; }
+  .fab-whatsapp { width: 50px; height: 50px; bottom: 16px; right: 16px; }
+  .fab-whatsapp svg { width: 27px; height: 27px; }
+  .fab-a11y { width: 44px; height: 44px; bottom: 19px; left: 16px; }
+  .fab-a11y svg { width: 22px; height: 22px; }
+  footer { padding-bottom: 88px; } /* room for the floating buttons */
   .a11y-panel { bottom: 76px; left: 16px; }
 }
 
